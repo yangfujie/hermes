@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huobi.neptune.hermes.mgt.mapper.SnapshotTargetProfitMapper">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        f_id as id
+        ,f_snapshot_time as snapshotTime
+        ,f_lp_name as lpName
+        ,f_project_name as projectName
+        ,f_pool_name as poolName
+        ,f_chain_type as chainType
+        ,f_value as value
+        ,f_date_type as dateType
+        ,f_version as version
+        ,f_pool_id as poolId
+    </sql>
+
+</mapper>

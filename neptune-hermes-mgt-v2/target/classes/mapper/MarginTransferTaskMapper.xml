@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huobi.neptune.hermes.mgt.mapper.MarginTransferTaskMapper">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        f_id as id
+        ,f_preparing_sub_task_id as preparingSubTaskId
+        ,f_from_account_id as fromAccountId
+        ,f_to_account_id as toAccountId
+        ,f_amount as amount
+        ,f_status as status
+        ,f_priority as priority
+        ,f_type as type
+        ,f_currency as currency
+        ,f_third_task_id as thirdTaskId
+        ,f_third_from_currency_id as thirdFromCurrencyId
+        ,f_third_to_currency_id as thirdToCurrencyId
+        ,f_is_sync_info as isSyncInfo
+        ,f_is_delete as isDelete
+        ,f_create_time as createTime
+        ,f_update_time as updateTime
+    </sql>
+
+</mapper>

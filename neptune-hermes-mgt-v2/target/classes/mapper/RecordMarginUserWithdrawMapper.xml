@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huobi.neptune.hermes.mgt.mapper.RecordMarginUserWithdrawMapper">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        f_id as id
+        ,f_task_mark as taskMark
+        ,f_type as type
+        ,f_eid as eid
+        ,f_status as status
+        ,f_create_time as createTime
+        ,f_modify_time as modifyTime
+    </sql>
+
+</mapper>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huobi.neptune.hermes.mgt.mapper.TransferAccountMapper">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        f_id as id
+        ,f_account as account
+        ,f_chain_id as chainId
+        ,f_chain_name as chainName
+        ,f_chain_type as chainType
+        ,f_type as type
+        ,f_biz_type as bizType
+        ,f_third_account_id as thirdAccountId
+        ,f_third_type as thirdType
+        ,f_is_master as isMaster
+        ,f_parent_account_id as parentAccountId
+        ,f_owner_account_id as ownerAccountId
+        ,f_remark as remark
+        ,f_is_delete as isDelete
+        ,f_create_time as createTime
+        ,f_update_time as updateTime
+    </sql>
+
+</mapper>

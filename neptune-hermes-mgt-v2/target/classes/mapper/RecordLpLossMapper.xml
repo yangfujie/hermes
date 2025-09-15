@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huobi.neptune.hermes.mgt.mapper.RecordLpLossMapper">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        f_id as id
+        ,f_lp_id as lpId
+        ,f_lp_amount as lpAmount
+        ,f_base_amount as baseAmount
+        ,f_quote_amount as quoteAmount
+        ,f_time_stamp as timeStamp
+        ,f_raw_base_amount as rawBaseAmount
+        ,f_raw_quote_amount as rawQuoteAmount
+        ,f_raw_lp_amount as rawLpAmount
+    </sql>
+
+</mapper>

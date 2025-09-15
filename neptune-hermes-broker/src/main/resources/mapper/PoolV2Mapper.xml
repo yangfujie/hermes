@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huobi.neptune.hermes.broker.mapper.PoolV2Mapper">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        f_id as id
+        ,f_name as name
+        ,f_group_id as groupId
+        ,f_platform_type as platformType
+        ,f_tag_id as tagId
+        ,f_risk_level as riskLevel
+        ,f_logo1 as logo1
+        ,f_logo2 as logo2
+        ,f_introduction_cn as introductionCn
+        ,f_introduction_en as introductionEn
+        ,f_address as address
+        ,f_input_token as inputToken
+        ,f_input_token_precision as inputTokenPrecision
+        ,f_input_address as inputAddress
+        ,f_input_amount as inputAmount
+        ,f_total_amount as totalAmount
+        ,f_min_input_amount as minInputAmount
+        ,f_strategy_id as strategyId
+        ,f_apy as apy
+        ,f_real_apy as realApy
+        ,f_view_apy as viewApy
+        ,f_enabled as enabled
+        ,f_running as running
+        ,f_creator as creator
+        ,f_creator_name as creatorName
+        ,f_create_time as createTime
+        ,f_modifier as modifier
+        ,f_modifier_name as modifierName
+        ,f_modify_time as modifyTime
+        ,f_claim_internal AS claimInternal
+        ,f_min_withdraw_ratio AS minWithdrawRatio
+    </sql>
+
+    <sql id="Base_Column_List_Alias">
+        pool.f_id as id
+        ,pool.f_name as name
+        ,pool.f_group_id as groupId
+        ,pool.f_platform_type as platformType
+        ,pool.f_tag_id as tagId
+        ,pool.f_risk_level as riskLevel
+        ,pool.f_logo1 as logo1
+        ,pool.f_logo2 as logo2
+        ,pool.f_introduction_cn as introductionCn
+        ,pool.f_introduction_en as introductionEn
+        ,pool.f_address as address
+        ,pool.f_input_token as inputToken
+        ,pool.f_input_token_precision as inputTokenPrecision
+        ,pool.f_input_address as inputAddress
+        ,pool.f_input_amount as inputAmount
+        ,pool.f_total_amount as totalAmount
+        ,pool.f_min_input_amount as minInputAmount
+        ,pool.f_strategy_id as strategyId
+        ,pool.f_apy as apy
+        ,pool.f_real_apy as realApy
+        ,pool.f_view_apy as viewApy
+        ,pool.f_enabled as enabled
+        ,pool.f_running as running
+        ,pool.f_creator as creator
+        ,pool.f_creator_name as creatorName
+        ,pool.f_create_time as createTime
+        ,pool.f_modifier as modifier
+        ,pool.f_modifier_name as modifierName
+        ,pool.f_modify_time as modifyTime
+        ,pool.f_claim_internal AS claimInternal
+        ,pool.f_min_withdraw_ratio AS minWithdrawRatio
+    </sql>
+
+    <select id="selectSumInputAmount" resultType="java.math.BigDecimal">
+        select ifnull(sum(f_input_amount), 0) as inputAmount
+        from t_pool
+        <where>
+            <if test="poolType != 'all'">
+                f_platform_type = #{poolType}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectByIdListOrderByIdField" resultType="com.huobi.neptune.hermes.broker.model.po.PoolV2">
+        select
+        <include refid="Base_Column_List"/>
+        from t_pool
+        where
+        f_id in
+        <foreach collection="idList" item="poolId" open="(" separator="," close=")">
+            #{poolId}
+        </foreach>
+        order by field(f_running, 1, 0),
+                 field(f_id,
+        <foreach collection="idList" item="poolId" separator=",">
+            #{poolId}
+        </foreach>)
+    </select>
+
+</mapper>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huobi.neptune.hermes.mgt.mapper.MarginPreparingSubTaskMapper">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        f_id as id
+        ,f_task_id as taskId
+        ,f_currency as currency
+        ,f_token_address as tokenAddress
+        ,f_chain as chain
+        ,f_amount as amount
+        ,f_type as type
+        ,f_status as status
+        ,f_remark as remark
+        ,f_impermanent_loss as impermanentLoss
+        ,f_floating_amount as floatingAmount
+        ,f_margin_balance as marginBalance
+        ,f_is_delete as isDelete
+        ,f_create_time as createTime
+        ,f_update_time as updateTime
+    </sql>
+
+</mapper>

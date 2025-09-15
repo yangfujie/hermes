@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huobi.neptune.hermes.mgt.mapper.PoolMapper">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        f_id as id
+        ,f_name as name
+        ,f_group_id as groupId
+        ,f_platform_type as platformType
+        ,f_tag_id as tagId
+        ,f_risk_level as riskLevel
+        ,f_logo1 as logo1
+        ,f_logo2 as logo2
+        ,f_introduction_cn as introductionCn
+        ,f_introduction_en as introductionEn
+        ,f_address as address
+        ,f_input_token as inputToken
+        ,f_input_token_precision as inputTokenPrecision
+        ,f_input_address as inputAddress
+        ,f_input_amount as inputAmount
+        ,f_total_amount as totalAmount
+        ,f_min_input_amount as minInputAmount
+        ,f_strategy_id as strategyId
+        ,f_apy as apy
+        ,f_real_apy as realApy
+        ,f_view_apy as viewApy
+        ,f_enabled as enabled
+        ,f_running as running
+        ,f_creator as creator
+        ,f_creator_name as creatorName
+        ,f_create_time as createTime
+        ,f_modifier as modifier
+        ,f_modifier_name as modifierName
+        ,f_modify_time as modifyTime
+    </sql>
+
+</mapper>

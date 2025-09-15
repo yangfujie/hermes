@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huobi.neptune.hermes.mgt.mapper.TargetPoolInfoMapper">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        f_id as id
+        ,f_platform as platform
+        ,f_platform_type as platformType
+        ,f_pool_name as poolName
+        ,f_pool_type as poolType
+        ,f_pool_symbol as poolSymbol
+        ,f_pool_symbol_format as poolSymbolSymbol
+        ,f_pool_addr as poolAddr
+        ,f_token1_addr as token1Addr
+        ,f_token1_symbol as token1Symbol
+        ,f_token1_symbol_format as token1SymbolFormat
+        ,f_token1_name as token1Name
+        ,f_token2_addr as token2Addr
+        ,f_token2_symbol as token2Symbol
+        ,f_token2_symbol_format as token2SymbolFormat
+        ,f_token2_name as token2Name
+        ,f_output_token1 as outputToken1
+        ,f_output_token1_symbol as outputToken1Symbol
+        ,f_output_token2 as outputToken2
+        ,f_output_token2_symbol as outputToken2Symbol
+        ,f_create_time as createTime
+        ,f_update_time as updateTime
+    </sql>
+
+</mapper>

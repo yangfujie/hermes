@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huobi.neptune.hermes.mgt.mapper.SnapshotImpermanenceEstimateLossMapper">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        f_id as id
+        ,f_snapshot_time as snapshotTime
+        ,f_lp_name as lpName
+        ,f_lp_amount as lpAmount
+        ,f_lp_value as lpValue
+        ,f_init_token0_amount as initToken0Amount
+        ,f_init_token0_value as initToken0Value
+        ,f_init_token1_amount as initToken1Amount
+        ,f_init_token1_value as initToken1Value
+        ,f_real_time_token0_amount as realTimeToken0Amount
+        ,f_real_time_token0_value as realTimeToken0Value
+        ,f_real_time_token1_amount as realTimeToken1Amount
+        ,f_real_time_token1_value as realTimeToken1Value
+        ,f_impermanence_token0_amount as impermanenceToken0Amount
+        ,f_impermanence_token0_value as impermanenceToken0Value
+        ,f_impermanence_token1_amount as impermanenceToken1Amount
+        ,f_impermanence_token1_value as impermanenceToken1Value
+        ,f_impermanence_token0_value_rise_rate as impermanenceToken0ValueRiseRate
+        ,f_impermanence_token1_value_rise_rate as impermanenceToken1ValueRiseRate
+        ,f_date_type as dateType
+        ,f_version as version
+    </sql>
+
+</mapper>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huobi.neptune.hermes.mgt.mapper.MarginPreparingTaskMapper">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        f_id as id
+        ,f_biz_type as bizType
+        ,f_status as status
+        ,f_third_biz_no as thirdBizNo
+        ,f_app_id as appId
+        ,f_is_delete as isDelete
+        ,f_create_time as createTime
+        ,f_update_time as updateTime
+    </sql>
+
+</mapper>

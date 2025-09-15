@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.user.mapper.LedgerStableCoinMapper">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        f_id, f_chain_type, f_token_addr, f_token_symbol, f_total_amount, f_available_amount, f_lend_amount, f_create_time, f_modify_time
+    </sql>
+
+</mapper>

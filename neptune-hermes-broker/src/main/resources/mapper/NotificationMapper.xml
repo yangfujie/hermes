@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huobi.neptune.hermes.broker.mapper.NotificationMapper">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        f_id as id
+        ,f_title as title
+        ,f_title_en as titleEn
+        ,f_content as content
+        ,f_content_en as contentEn
+        ,f_enable as enable
+        ,f_first_publish_time as firstPublishTime
+        ,f_deleted as deleted
+        ,f_creator as creator
+        ,f_creator_name as creatorName
+        ,f_create_time as createTime
+        ,f_modifier as modifier
+        ,f_modifier_name as modifierName
+        ,f_modify_time as modifyTime
+    </sql>
+
+</mapper>

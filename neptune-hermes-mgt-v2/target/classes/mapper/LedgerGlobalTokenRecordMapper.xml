@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.user.mapper.LedgerGlobalTokenRecordMapper">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        f_id, f_chain_type, f_block_number, f_type, f_amount, f_token_addr, f_token_price, f_user_addr, f_chain_from, f_chain_to, f_cross_id, f_lp_origin_amount, f_base_origin_amount, f_quote_origin_amount, f_ctoken_price, f_ctoken_amount, f_create_time, f_modify_time
+    </sql>
+
+</mapper>

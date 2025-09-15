@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huobi.neptune.hermes.mgt.mapper.RecordPlatformIncomeMapper">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        f_id as id
+        ,f_chain_type as chainType
+        ,f_account_addr as accountAddr
+        ,f_token_addr as tokenAddr
+        ,f_token_symbol as tokenSymbol
+        ,f_amount as amount
+        ,f_trx_hash as trxHash
+        ,f_trx_uid_or_addr as trxUidOrAddr
+        ,f_trx_status as trxStatus
+        ,f_trx_type as trxType
+        ,f_trx_direction as trxDirection
+        ,f_create_time as createTime
+        ,f_modify_time as modifyTime
+    </sql>
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.huobi.neptune.hermes.mgt.model.po.RecordPlatformIncome">
+        <id column="f_id" property="id" />
+        <result column="f_chain_type" property="chainType" />
+        <result column="f_account_addr" property="accountAddr" />
+        <result column="f_token_addr" property="tokenAddr" />
+        <result column="f_token_symbol" property="tokenSymbol" />
+        <result column="f_amount" property="amount" />
+        <result column="f_trx_hash" property="trxHash" />
+        <result column="f_trx_uid_or_addr" property="trxUidOrAddr" />
+        <result column="f_trx_status" property="trxStatus" />
+        <result column="f_trx_type" property="trxType" />
+        <result column="f_trx_direction" property="trxDirection" />
+        <result column="f_create_time" property="createTime" />
+        <result column="f_modify_time" property="modifyTime" />
+    </resultMap>
+
+</mapper>

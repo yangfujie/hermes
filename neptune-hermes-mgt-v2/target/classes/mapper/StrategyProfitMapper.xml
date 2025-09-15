@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huobi.neptune.hermes.mgt.mapper.StrategyProfitMapper">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        f_id as id
+        ,f_chain_type as chainType
+        ,f_token_address as tokenAddress
+        ,t_strategy_address as strategyAddress
+        ,f_profit_amount as profitAmount
+        ,f_strategy_name as strategyName
+        ,f_create_time as createTime
+        ,f_modify_time as modifyTime
+    </sql>
+
+</mapper>

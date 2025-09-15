@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huobi.neptune.hermes.mgt.mapper.UserTransactionMapper">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        f_id as id
+        ,f_user_address as userAddress
+        ,f_pool_id as poolId
+        ,f_input_amount as inputAmount
+        ,f_status as status
+        ,f_type as type
+        ,f_create_time as completeTime
+        ,f_predict_ready_time as predictReadyTime
+        ,f_create_time as createTime
+        ,f_modify_time as modifyTime
+    </sql>
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.huobi.neptune.hermes.mgt.model.po.UserTransaction">
+        <id column="f_id" property="id" />
+        <result column="f_input_amount" property="inputAmount" />
+        <result column="f_pool_id" property="poolId" />
+        <result column="f_create_time" property="createTime" />
+        <result column="f_modify_time" property="modifyTime" />
+    </resultMap>
+
+
+    <select id="selectTotal" resultMap="BaseResultMap">
+        select sum(a.f_input_amount) f_input_amount,a.f_pool_id from t_user_transaction a
+        where a.f_status = #{status} and a.f_type = #{type}
+        <if test="startTime!=null">and a.f_create_time &gt;=#{startTime} </if><if test="endTime!=null">and a.f_create_time &lt;#{endTime}</if>
+        group by a.f_pool_id
+    </select>
+</mapper>

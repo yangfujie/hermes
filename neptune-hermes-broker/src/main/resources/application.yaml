@@ -1,0 +1,43 @@
+info:
+  app:
+    name: ${APP_NAME:NOT_SET}
+    check: ${APP_CHECK:NOT_SET}
+  env:
+    name: ${ENV_NAME:NOT_SET}
+  hostname: ${HOSTNAME:NOT_SET}
+  captain:
+    gen: ${CAPTAIN_GEN:NOT_SET}
+  build:
+    name: ${BUILD_APP_NAME:NOT_SET}
+    git:
+      version: ${BUILD_GIT_VERSION:NOT_SET}
+      hash: ${BUILD_GIT_HASH:NOT_SET}
+    time: ${BUILD_TIME:NOT_SET}
+    timestamp: ${BUILD_TIMESTAMP:NOT_SET}
+
+spring:
+  application:
+    name: ${APP_NAME:NOT_SET}
+  profiles:
+    active: ${ENV_NAME:local}
+    include:
+      - ${ENV_PROFILE:default}
+  datasource:
+    dynamic:
+      primary: master #设置默认的数据源或者数据源组,默认值即为master
+      strict: false #严格匹配数据源,默认false. true未匹配到指定数据源时抛异常,false使用默认数据源
+      datasource:
+        master:
+          driver-class-name: com.mysql.jdbc.Driver # 3.2.0开始支持SPI可省略此配置
+        slave:
+          driver-class-name: com.mysql.jdbc.Driver
+
+apollo:
+  bootstrap:
+    enabled: true
+    eagerLoad:
+      enabled: true
+    namespaces: application.properties,logback.xml,application-env.yaml
+  cluster: ${ENV_NAME:NOT_SET}
+app:
+  id: ${APP_NAME:NOT_SET} # service name

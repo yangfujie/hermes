@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huobi.neptune.hermes.mgt.mapper.AddressMarginMapper">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        f_id as id
+        ,f_chain_type as chainType
+        ,f_account_addr as accountAddr
+        ,f_token_addr as tokenAddr
+        ,f_token_symbol as tokenSymbol
+        ,f_balance as balance
+        ,f_impermanent_loss_in_amount as impermanentLossInAmount
+        ,f_impermanent_loss_out_amount as impermanentLossOutAmount
+        ,f_hedging_in_amount as hedgingInAmount
+        ,f_hedging_out_amount as hedgingOutAmount
+        ,f_manual_out_amount as manualOutAmount
+        ,f_other_in_amount as otherInAmount
+        ,f_create_time as createTime
+        ,f_modify_time as modifyTime
+    </sql>
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.huobi.neptune.hermes.mgt.model.po.AddressMargin">
+        <id column="f_id" property="id" />
+        <result column="f_chain_type" property="chainType" />
+        <result column="f_account_addr" property="accountAddr" />
+        <result column="f_token_addr" property="tokenAddr" />
+        <result column="f_token_symbol" property="tokenSymbol" />
+        <result column="f_balance" property="balance" />
+        <result column="f_impermanent_loss_in_amount" property="impermanentLossInAmount" />
+        <result column="f_impermanent_loss_out_amount" property="impermanentLossOutAmount" />
+        <result column="f_hedging_in_amount" property="hedgingInAmount" />
+        <result column="f_hedging_out_amount" property="hedgingOutAmount" />
+        <result column="f_manual_out_amount" property="manualOutAmount" />
+        <result column="f_other_in_amount" property="otherInAmount" />
+        <result column="f_create_time" property="createTime" />
+        <result column="f_modify_time" property="modifyTime" />
+    </resultMap>
+
+
+    <select id="selectOverview"  resultMap="BaseResultMap">
+        select ifnull(sum(f_balance),0) f_balance,ifnull(sum(f_impermanent_loss_in_amount),0) f_impermanent_loss_in_amount,
+               ifnull(sum(f_impermanent_loss_out_amount),0) f_impermanent_loss_out_amount,ifnull(sum(f_manual_out_amount),0) f_manual_out_amount,
+               ifnull(sum(f_hedging_in_amount),0) f_hedging_in_amount,ifnull(sum(f_hedging_out_amount),0) f_hedging_out_amount,
+               ifnull(sum(f_other_in_amount),0) f_other_in_amount,ifnull(sum(f_other_in_amount),0) f_other_in_amount
+        from t_address_margin
+    </select>
+
+
+    <select id="selectAddrList" resultMap="BaseResultMap">
+        select f_account_addr,f_chain_type,sum(f_balance) f_balance,group_concat(f_token_symbol) f_token_symbol
+        from t_address_margin
+        group by f_account_addr,f_chain_type
+    </select>
+
+    <select id="selectOverviewByAddress" resultMap="BaseResultMap">
+        select f_account_addr,f_chain_type,ifnull(sum(f_balance),0) f_balance,ifnull(sum(f_impermanent_loss_in_amount),0) f_impermanent_loss_in_amount,
+        ifnull(sum(f_impermanent_loss_out_amount),0) f_impermanent_loss_out_amount,ifnull(sum(f_manual_out_amount),0) f_manual_out_amount,
+        ifnull(sum(f_hedging_in_amount),0) f_hedging_in_amount,ifnull(sum(f_hedging_out_amount),0) f_hedging_out_amount,
+        ifnull(sum(f_other_in_amount),0) f_other_in_amount,ifnull(sum(f_other_in_amount),0) f_other_in_amount
+        from t_address_margin
+        where  f_account_addr = #{accountAddr}  group by f_account_addr,f_chain_type
+    </select>
+
+    <select id="selectAddressAssetsList" resultMap="BaseResultMap">
+        select * from t_address_margin where  f_account_addr = #{accountAddr}
+    </select>
+
+
+    <select id="selectAccountForUpdate" resultMap="BaseResultMap">
+        select * from t_address_margin where f_chain_type = #{chainType}  and f_account_addr = #{accountAddr} and f_token_addr = #{tokenAddr} for update
+    </select>
+
+    <select id="selectAccount" resultMap="BaseResultMap">
+        select * from t_address_margin where f_chain_type = #{chainType}  and f_account_addr = #{accountAddr} and f_token_addr = #{tokenAddr}
+    </select>
+
+    <update id="updateAddressAccount">
+        update  t_address_margin set f_balance = #{balance},f_manual_out_amount = #{manual_out_amount},f_modify_time = #{newTime} where f_id = #{id}
+    </update>
+</mapper>

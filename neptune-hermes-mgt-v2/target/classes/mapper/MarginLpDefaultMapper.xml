@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huobi.neptune.hermes.mgt.mapper.MarginLpDefaultMapper">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        f_id as id
+        ,f_chain as chain
+        ,f_target_pool_address as targetPoolAddress
+        ,f_platform as platform
+        ,f_pool_name as poolName
+        ,f_pool_symbol as poolSymbol
+        ,f_transfer_account_id as transferAccountId
+        ,f_remark as remark
+        ,f_is_delete as isDelete
+        ,f_create_time as createTime
+        ,f_update_time as updateTime
+    </sql>
+
+</mapper>

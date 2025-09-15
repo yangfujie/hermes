@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huobi.neptune.hermes.broker.mapper.UserTransactionV2Mapper">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        f_id as id
+        ,f_user_address as userAddress
+        ,f_pool_id as poolId
+        ,f_input_amount as inputAmount
+        ,f_status as status
+        ,f_type as type
+        ,f_create_time as completeTime
+        ,f_predict_ready_time as predictReadyTime
+        ,f_create_time as createTime
+        ,f_modify_time as modifyTime
+    </sql>
+
+    <select id="selectTransactionGroupByPoolId"
+            parameterType="com.huobi.neptune.hermes.broker.model.bpo.UserTransactionGroupByPoolIdBPO"
+            resultType="com.huobi.neptune.hermes.broker.model.po.UserTransactionV2">
+        select f_pool_id as poolId, max(f_create_time) as createTime
+        from t_user_transaction
+        where f_user_address = #{userAddress}
+        <if test="poolIdList != null and poolIdList.size() > 0">
+            and f_pool_id in
+            <foreach collection="poolIdList" item="poolId" open="(" separator="," close=")">
+                #{poolId}
+            </foreach>
+        </if>
+        <if test="status">
+            and f_status = #{status}
+        </if>
+        <if test="status">
+            and f_type = #{type}
+        </if>
+        group by f_pool_id
+    </select>
+
+</mapper>

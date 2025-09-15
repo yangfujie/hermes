@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huobi.neptune.hermes.mgt.mapper.BannerMapper">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        f_id as id
+        ,f_name as name
+        ,f_location as location
+        ,f_href as href
+        ,f_href_en as hrefEn
+        ,f_back_link as backLink
+        ,f_sort as sort
+        ,f_web_src as webSrc
+        ,f_web_src_en as webSrcEn
+        ,f_h5_src as h5Src
+        ,f_h5_src_en as h5SrcEn
+        ,f_enable as enable
+        ,f_deleted as deleted
+        ,f_creator as creator
+        ,f_creator_name as creatorName
+        ,f_create_time as createTime
+        ,f_modifier as modifier
+        ,f_modifier_name as modifierName
+        ,f_modify_time as modifyTime
+    </sql>
+
+</mapper>

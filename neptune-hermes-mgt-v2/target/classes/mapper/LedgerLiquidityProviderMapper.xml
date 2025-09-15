@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.user.mapper.LedgerLiquidityProviderMapper">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        f_id, f_chain_type, f_lp_id, f_lp_token_symbol, f_predict_valuation_loss, f_strategy_address, f_lp_token_addr,
+f_base_addr, f_quote_addr, f_lp_current_amount, f_lp_origin_amount, f_base_origin_amount, f_quote_origin_amount,
+f_quote_origin_price, f_base_current_amount, f_quote_current_amount, f_quote_current_price, f_quote_amount_diff,
+f_quote_raw_amount, f_base_raw_amount,
+f_base_amount_diff, f_create_time, f_modify_time
+    </sql>
+
+</mapper>

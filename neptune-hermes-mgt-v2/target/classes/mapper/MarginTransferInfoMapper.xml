@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huobi.neptune.hermes.mgt.mapper.MarginTransferInfoMapper">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        f_id as id
+        ,f_transfer_task_id as transferTaskId
+        ,f_from_address as fromAddress
+        ,f_to_address as toAddress
+        ,f_from_account as fromAccount
+        ,f_to_account as toAccount
+        ,f_amount as amount
+        ,f_chain as chain
+        ,f_chain_id as chainId
+        ,f_tx_hash as txHash
+        ,f_tx_time as txTime
+        ,f_cex_order_no as cexOrderNo
+        ,f_status as status
+        ,f_type as type
+        ,f_fee_amount as feeAmount
+        ,f_gas_amount as gasAmount
+        ,f_third_task_id as thirdTaskId
+        ,f_third_transfer_id as thirdTransferId
+        ,f_third_type as thirdType
+        ,f_create_time as createTime
+        ,f_update_time as updateTime
+    </sql>
+
+</mapper>

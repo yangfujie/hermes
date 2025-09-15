@@ -1,0 +1,42 @@
+ENV_NAME: test-1
+APP_NAME: neptune-hermes-broker
+ENV: FAT
+
+info:
+  app:
+    name: ${APP_NAME:NOT_SET}
+    check: ${APP_CHECK:NOT_SET}
+  env:
+    name: ${ENV_NAME:NOT_SET}
+  hostname: ${HOSTNAME:NOT_SET}
+  captain:
+    gen: ${CAPTAIN_GEN:NOT_SET}
+  build:
+    name: ${BUILD_APP_NAME:NOT_SET}
+    git:
+      version: ${BUILD_GIT_VERSION:NOT_SET}
+      hash: ${BUILD_GIT_HASH:NOT_SET}
+    time: ${BUILD_TIME:NOT_SET}
+    timestamp: ${BUILD_TIMESTAMP:NOT_SET}
+
+spring:
+  application:
+    name: ${APP_NAME:NOT_SET}
+  profiles:
+    active: ${ENV_NAME:local}
+    include:
+      - ${ENV_PROFILE:default}
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver #com.mysql.jdbc.Driver
+
+apollo:
+  meta: http://apollo-config.system-service.huobiapps.com
+  bootstrap:
+    enabled: true
+    eagerLoad:
+      enabled: true
+    namespaces: application.properties,logback.xml,application-env.yaml
+  cluster: ${ENV_NAME:NOT_SET}
+app:
+  id: ${APP_NAME:NOT_SET} # service name

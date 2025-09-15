@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huobi.neptune.hermes.mgt.mapper.SnapshotOverviewMapper">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        f_id as id
+        ,f_snapshot_time as snapshotTime
+        ,f_pool_amount as poolAmount
+        ,f_tvl as tvl
+        ,f_user_profit as userProfit
+        ,f_address_amount as addressAmount
+    </sql>
+
+</mapper>

@@ -1,0 +1,76 @@
+info:
+  app:
+    name: ${APP_NAME:NOT_SET}
+    check: ${APP_CHECK:NOT_SET}
+  env:
+    name: ${ENV_NAME:NOT_SET}
+  hostname: ${HOSTNAME:NOT_SET}
+  captain:
+    gen: ${CAPTAIN_GEN:NOT_SET}
+  build:
+    name: ${BUILD_APP_NAME:NOT_SET}
+    git:
+      version: ${BUILD_GIT_VERSION:NOT_SET}
+      hash: ${BUILD_GIT_HASH:NOT_SET}
+    time: ${BUILD_TIME:NOT_SET}
+    timestamp: ${BUILD_TIMESTAMP:NOT_SET}
+
+spring:
+  application:
+    name: ${APP_NAME:neptune-hermes-mgt-v2}
+  profiles:
+    active: ${ENV_NAME:local}
+    include:
+      - ${ENV_PROFILE:default}
+  datasource:
+    dynamic:
+      primary: master #设置默认的数据源或者数据源组,默认值即为master
+      strict: false #严格匹配数据源,默认false. true未匹配到指定数据源时抛异常,false使用默认数据源
+
+  redis:
+    host: 127.0.0.1
+    port: 6379
+    password: ${REDIS_PASSWORD:}
+    timeout: ${REDIS_TIMEOUT:10000}
+    lettuce:
+      pool:
+        max-active: ${REDIS_LETTUCE_MAX_ACTIVE:200}
+        max-wait: ${REDIS_LETTUCE_MAX_WAITE:10000}
+        max-idle: ${REDIS_LETTUCE_MAX_IDLE:8}
+        min-idle: ${REDIS_LETTUCE_MIN_IDLE:8}
+      shutdown-timeout: ${REDIS_LETTUCE_SHUTDOWN_TIMEOUT:100}
+#    cluster:
+#      nodes: ${REDIS_CLUSTER_NODES:127.0.0.1:6370,127.0.0.1:6371,127.0.0.1:6372}
+#      max-redirects: ${REDIS_CLUSTER_MAX_REDIRECTS:5}
+# todo apollo多环境
+apollo:
+  bootstrap:
+    enabled: true
+    eagerLoad:
+      enabled: true
+    namespaces: application.properties,logback.xml,application-env.yaml,application-biz.yaml
+  cluster: ${ENV_NAME:NOT_SET}
+app:
+  id: ${APP_NAME:NOT_SET} # service name
+server:
+  port: ${APP_PORT:8001}
+
+# cas 配置文件
+cas:
+  appId: 211389 #接入IAM申请系统ID
+  callbackUrlMapping: /v1/callback # sdk 内置的callback 的访问URL配置
+  client-host-url: http://10.163.108.42:8001/v1/callback # 系统回调后端地址，需要和IAM接入系统管理中配置一致
+  ignoreUrlPatterns:
+    - /actuator/health # 过滤不需要拦截登录的URL
+  ignorePermissionUrlPatterns:
+    - /v1/*  # 过滤掉需要权限URL
+  jumpToUrlPatterns: #注意 登录成功后跳转地址限制
+    - http://10.163.100.107:3001/*
+  jumpto: http://10.163.100.107:3001/ #登录成功后跳转前端页面地址
+  logoutUrlMapping: /v1/sso/logout  # sdk 内置的退出登录的访问URL配置
+  openApiHost: http://iam.test-1.huobiapps.com # IAM 提供open-api 的地址
+  secretKey: 9068cad881970b1f506313c3da1bac29 #接入IAM 申请的系统加密key
+  server-login-url: http://iam.test-1.huobiapps.com # IAM 登录页路径
+  server-url-prefix: http://iam-cas.test-1.huobiapps.com # sdk ticket 校验使用URL
+  serverLogoutUrl: http://iam.test-1.huobiapps.com/api/cas/logout # sdk 使用退出路径
+  validation-type: CAS3 # IAM 中CAS 的协议，写死

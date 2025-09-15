@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huobi.neptune.hermes.mgt.mapper.TokenCrossChainInfoMapper">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        f_id as id
+        ,f_heco_token_addr as hecoTokenAddr
+        ,f_heco_token_symbol as hecoTokenSymbol
+        ,f_heco_decimal as hecoDecimal
+        ,f_bsc_token_addr as bscTokenAddr
+        ,f_bsc_token_symbol as bscTokenSymbol
+        ,f_bsc_decimal as bscDecimal
+        ,f_polygon_token_addr as polygonTokenAddr
+        ,f_polygon_token_symbol as polygonTokenSymbol
+        ,f_polygon_decimal as polygonDecimal
+        ,f_is_stable as isStable,
+        ,f_currency as currency
+        ,f_create_time as createTime
+        ,f_modify_time as modifyTime
+    </sql>
+
+</mapper>

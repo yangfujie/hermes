@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huobi.neptune.hermes.mgt.mapper.ContractSettingUpdateLogMapper">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        f_id as id
+        ,f_key as key
+        ,f_old_value as oldValue
+        ,f_new_value as newValue
+        ,f_status as status
+        ,f_creator as creator
+        ,f_creator_name as creatorName
+        ,f_create_time as createTime
+    </sql>
+
+</mapper>

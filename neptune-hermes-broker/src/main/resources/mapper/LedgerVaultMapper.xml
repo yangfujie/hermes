@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.user.mapper.LedgerVaultMapper">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        f_id, f_pid, f_chain_type, f_total_locked_amount, f_cross_pending_amount, f_cross_bsc_amount, f_cross_polygon_amount,
+f_user_receive_reward_amount, f_user_pending_reward_amount, f_target_claimed_reward_amount, f_target_pending_reward_amount,
+f_bsc_active_amount, f_polygon_active_amount, f_heco_active_amount, f_bsc_solo_active_amount,
+f_waiting_user_withdraw_amount, f_waiting_lp_diff_token_amount, f_total_amount, f_ctoken_price, f_ctoken_supply,
+f_token_price, f_create_time, f_modify_time
+    </sql>
+
+</mapper>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huobi.neptune.hermes.mgt.mapper.RecordCrossMapper">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        f_id as id
+        ,f_chain_from as chainFrom
+        ,f_chain_to as chainTo
+        ,f_cross_id as crossId
+        ,f_fee_amount as feeAmount
+        ,f_fee_value as feeValue
+        ,f_symbol as symbol
+        ,f_token_address as tokenAddress
+        ,f_amount as amount
+        ,f_value as value
+        ,f_cross_time as crossTime
+        ,f_complete_time as completeTime
+        ,f_trx_hash as trxHash
+    </sql>
+
+</mapper>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huobi.neptune.hermes.broker.mapper.RecommendSettingMapper">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        f_id as id
+        ,f_pool_type as poolType
+        ,f_pool_id as poolId
+        ,f_title_cn as titleCn
+        ,f_title_en as titleEn
+        ,f_subtitle_cn as subtitleCn
+        ,f_subtitle_en as subtitleEn
+        ,f_sort as sort
+        ,f_enable as enable
+        ,f_deleted as deleted
+        ,f_creator as creator
+        ,f_creator_name as creatorName
+        ,f_create_time as createTime
+        ,f_modifier as modifier
+        ,f_modifier_name as modifierName
+        ,f_modify_time as modifyTime
+    </sql>
+
+    <sql id="Base_Column_List_Alias">
+        setting.f_id as id
+        ,setting.f_pool_type as poolType
+        ,setting.f_pool_id as poolId
+        ,setting.f_title_cn as titleCn
+        ,setting.f_title_en as titleEn
+        ,setting.f_subtitle_cn as subtitleCn
+        ,setting.f_subtitle_en as subtitleEn
+        ,setting.f_sort as sort
+        ,setting.f_enable as enable
+        ,setting.f_deleted as deleted
+        ,setting.f_creator as creator
+        ,setting.f_creator_name as creatorName
+        ,setting.f_create_time as createTime
+        ,setting.f_modifier as modifier
+        ,setting.f_modifier_name as modifierName
+        ,setting.f_modify_time as modifyTime
+    </sql>
+
+    <select id="selectEnableSetting" resultType="com.huobi.neptune.hermes.broker.model.po.RecommendSetting">
+        select
+        <include refid="Base_Column_List_Alias"/>
+        from t_pool pool
+        join t_recommend_setting setting on setting.f_pool_id = pool.f_id
+        where setting.f_pool_type = #{poolType}
+        and pool.f_enabled = 1
+        and pool.f_running = 1
+        and setting.f_enable = 1
+        and setting.f_deleted = 0
+        order by setting.f_sort, setting.f_id
+        limit #{limit}
+    </select>
+
+    <select id="selectEnableSettingV2" resultType="com.huobi.neptune.hermes.broker.model.po.RecommendSetting">
+        select
+        <include refid="Base_Column_List_Alias"/>
+        from t_pool pool
+        join t_recommend_setting setting on setting.f_pool_id = pool.f_id
+        where setting.f_pool_type = #{poolType}
+        and pool.f_chain_type = #{chainType}
+        and pool.f_enabled = 1
+        and pool.f_running = 1
+        and setting.f_enable = 1
+        and setting.f_deleted = 0
+        order by setting.f_sort, setting.f_id
+        limit #{limit}
+    </select>
+
+</mapper>
